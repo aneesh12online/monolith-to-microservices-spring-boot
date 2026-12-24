@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: orders-app
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shelfcart
+    username: shelfcart
+    password: ${DB_PASSWORD:shelfcart}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true
+      republish-outstanding-events-on-restart: true
+      externalization:
+        enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          inventory:
+            client-id: orders-app
+            client-secret: ${ORDERS_CLIENT_SECRET:local-secret}
+            authorization-grant-type: client_credentials
+            scope: inventory.write
+        provider:
+          inventory:
+            token-uri: http://localhost:9000/oauth2/token
+  http:
+    clients:
+      connect-timeout: 500ms
+      read-timeout: 2s
+shelfcart:
+  inventory:
+    url: http://localhost:8083
+management:
+  tracing:
+    sampling:
+      probability: 1.0

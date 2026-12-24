@@ -1,0 +1,30 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            # Testers can reach the new service before anyone else does.
+            - id: notifications-preview
+              uri: ${shelfcart.notification-url}
+              predicates:
+                - Path=/api/notifications
+                - Header=X-Preview, true
+            # The migration switch: change one property to move the traffic.
+            - id: notifications
+              uri: ${shelfcart.notifications-route}
+              predicates:
+                - Path=/api/notifications
+            # Everything not yet migrated still goes to the monolith.
+            - id: monolith
+              uri: ${shelfcart.monolith-url}
+              predicates:
+                - Path=/**
+shelfcart:
+  monolith-url: http://localhost:8081
+  notification-url: http://localhost:8082
+  notifications-route: ${shelfcart.monolith-url}

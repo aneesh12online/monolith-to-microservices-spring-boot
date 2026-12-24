@@ -1,0 +1,10 @@
+{
+  "orderId": 1001,
+  "customerEmail": "ada@example.com",
+  "customerName": "Ada",
+  "total": 107.90,
+  "lines": [
+    {"bookId": 1, "title": "Refactoring in Small Steps", "quantity": 2, "unitPrice": 39.00},
+    {"bookId": 3, "title": "Queues All the Way Down", "quantity": 1, "unitPrice": 29.90}
+  ]
+}

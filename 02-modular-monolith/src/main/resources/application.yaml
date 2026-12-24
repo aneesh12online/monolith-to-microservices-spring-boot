@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: shelfcart
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shelfcart
+    username: shelfcart
+    password: ${DB_PASSWORD:shelfcart}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+  modulith:
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: true
+      republish-outstanding-events-on-restart: true
+      externalization:
+        enabled: true

@@ -1,0 +1,2 @@
+402
+{"detail":"Payment declined for 598.00","status":402,"title":"Payment Required"}

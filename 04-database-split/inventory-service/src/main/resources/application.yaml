@@ -1,0 +1,17 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://localhost:5434/inventory
+    username: shelfcart
+    password: ${DB_PASSWORD:shelfcart}
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: inventory-service
+      auto-offset-reset: earliest
+shelfcart:
+  # "monolith" while we only copy its data, "service" after the cutover.
+  stock-owner: monolith

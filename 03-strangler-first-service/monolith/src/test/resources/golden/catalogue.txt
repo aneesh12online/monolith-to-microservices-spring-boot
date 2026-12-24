@@ -1,0 +1,2 @@
+200
+[{"id":1,"isbn":"978-0000000001","price":39.00,"title":"Refactoring in Small Steps"},{"id":2,"isbn":"978-0000000002","price":45.50,"title":"The Patient Architect"},{"id":3,"isbn":"978-0000000003","price":29.90,"title":"Queues All the Way Down"}]

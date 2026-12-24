@@ -1,0 +1,26 @@
+package com.shelfcart.notifications;
+
+import java.util.List;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+class NotificationController {
+    record Notification(String customerEmail, String subject, String body) { }
+
+    private final JdbcClient jdbc;
+
+    NotificationController(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/api/notifications")
+    List<Notification> all() {
+        return jdbc.sql("""
+                select customer_email, subject, body from notification_log order by id
+                """)
+            .query(Notification.class)
+            .list();
+    }
+}

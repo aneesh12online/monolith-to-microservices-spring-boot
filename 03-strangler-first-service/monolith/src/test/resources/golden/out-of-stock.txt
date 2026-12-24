@@ -1,0 +1,2 @@
+409
+{"detail":"Not enough stock for book 2","status":409,"title":"Conflict"}
